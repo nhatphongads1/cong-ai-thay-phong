@@ -25,7 +25,7 @@ const SITE = {
   facebookNhom: "https://www.facebook.com/groups/1703456918225381",
   facebook: "",          // [CHỜ ANH]
   youtube: "",           // [CHỜ ANH]
-  soZalo: "",            // [CHỜ ANH] số Zalo nhận đơn, ví dụ "09xxxxxxxx"
+  soZalo: "0793576831",  // Zalo nhận đăng ký (anh dặn 28/11)
   tacGia: {
     ten: "Nhật Phong AI",
     doan: [
