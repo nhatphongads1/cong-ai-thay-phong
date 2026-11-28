@@ -222,6 +222,14 @@
 
 <script src="du-lieu.js"></script>
 <script>
+// Ảnh lỗi (mở file ngoài máy chủ, Drive chưa đồng bộ…) → lấy lại từ trang thật; vẫn lỗi thì ẩn, giữ nền màu.
+const GOC_WEB = 'https://cong-ai-thay-phong.vercel.app/';
+document.addEventListener('error', e => {
+  const i = e.target; if (i.tagName !== 'IMG') return;
+  const s = i.getAttribute('src') || '';
+  if (!i.dataset.thuLai && !/^https?:/.test(s)) { i.dataset.thuLai = '1'; i.src = GOC_WEB + s.replace(/^\.?\//, ''); }
+  else { i.style.visibility = 'hidden'; }
+}, true);
 (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
