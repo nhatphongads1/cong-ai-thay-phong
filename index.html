@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng AI Thầy Phong – Ứng dụng AI cho giáo dục và kinh doanh</title>
+<meta name="description" content="Kho ứng dụng AI của Thầy Phong: ôn tập 3D, quiz lớp học, studio ảnh, thiệp mời, mẫu web bán hàng – mở là dùng.">
+<meta property="og:title" content="Cổng AI Thầy Phong">
+<meta property="og:description" content="Kho ứng dụng AI cho giáo dục và kinh doanh – mở là dùng.">
+<meta property="og:image" content="anh/the/ontap3d.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.hien{opacity:1;transform:none}
+  @keyframes troi{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+  .troi{animation:troi 6s ease-in-out infinite}
+  @keyframes chay{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .bang-chay{animation:chay 60s linear infinite;width:max-content}
+  .bang-chay:hover{animation-play-state:paused}
+  .soc{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px)}
+  .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.troi,.bang-chay{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <img src="anh/thay-phong.jpg" alt="" class="w-10 h-10 shrink-0 rounded-full object-cover object-top ring-2 ring-blue-500">
+        <div class="min-w-0">
+          <div id="tenTrang" class="text-base sm:text-lg font-extrabold truncate text-blue-900"></div>
+          <div id="phuDe" class="text-[10px] sm:text-xs text-slate-500 truncate max-w-[210px] sm:max-w-md"></div>
+        </div>
+      </a>
+      <button id="nutMenu" class="lg:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Mở menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="hidden lg:flex items-center gap-6">
+        <a href="#khu-vuc" class="text-slate-700 hover:text-blue-600">Khu vực</a>
+        <a href="#kho" class="text-slate-700 hover:text-blue-600">Ứng dụng</a>
+        <a href="#bang-gia" class="text-slate-700 hover:text-blue-600">Bảng giá</a>
+        <a href="#gioi-thieu" class="text-slate-700 hover:text-blue-600">Giới thiệu</a>
+        <a href="#dang-ky" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">Liên hệ</a>
+      </div>
+    </div>
+    <div id="menuDT" class="hidden lg:hidden pb-4">
+      <a href="#khu-vuc" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Khu vực</a>
+      <a href="#kho" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Ứng dụng</a>
+      <a href="#bang-gia" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Bảng giá</a>
+      <a href="#gioi-thieu" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Giới thiệu</a>
+      <a href="#dang-ky" class="block mt-1 px-3 py-2 rounded-lg bg-blue-600 text-white text-center">Liên hệ</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO: chữ trái + ảnh trôi phải -->
+<section class="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600 text-white">
+  <div class="absolute -top-20 -right-20 w-[28rem] h-[28rem] bg-sky-400/30 rounded-full blur-3xl"></div>
+  <div class="absolute -bottom-24 -left-16 w-96 h-96 bg-yellow-300/20 rounded-full blur-3xl"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-full mb-6 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span id="nhanHero"></span></div>
+      <h1 id="tieuDe" class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-[1.08] tracking-tight"></h1>
+      <p id="loiHua" class="text-lg sm:text-xl text-blue-100 mb-8 max-w-xl mx-auto lg:mx-0"></p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+        <a href="#kho" class="px-8 py-4 bg-yellow-400 text-blue-950 rounded-xl font-extrabold hover:bg-yellow-300 shadow-lg shadow-yellow-500/30 hover:scale-105 transition-all text-center">Khám phá ứng dụng →</a>
+        <button data-mo="hopZalo" class="px-8 py-4 bg-white/15 border border-white/30 text-white rounded-xl font-bold hover:bg-white/25 transition-all">💬 Nhóm Zalo</button>
+        <button data-mo="hopHuongDan" class="px-6 py-4 text-white/90 underline underline-offset-4 hover:text-white">Hướng dẫn</button>
+      </div>
+      <div id="soLieu" class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto lg:mx-0"></div>
+    </div>
+    <div class="relative h-[340px] sm:h-[420px] lg:h-[480px] max-w-[560px] w-full mx-auto">
+      <div id="anhHero"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BĂNG ẢNH CHẠY -->
+<div class="bg-blue-950 py-4 overflow-hidden" aria-hidden="true">
+  <div id="bangChay" class="bang-chay flex gap-4"></div>
+</div>
+
+<!-- 2 KHU VỰC -->
+<section id="khu-vuc" class="py-14 lg:py-20 scroll-mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl lg:text-4xl font-black mb-2">Bạn đang tìm ứng dụng cho…</h2>
+      <p class="text-lg text-slate-600">Chọn một khu vực để xem ngay</p>
+    </div>
+    <div id="theKhuVuc" class="grid md:grid-cols-2 gap-6"></div>
+  </div>
+</section>
+
+<!-- NỔI BẬT -->
+<section class="pb-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between mb-6 reveal">
+      <h2 class="text-2xl lg:text-3xl font-black">🔥 Được dùng nhiều</h2>
+      <a href="#kho" class="text-blue-600 font-semibold hover:underline">Xem tất cả →</a>
+    </div>
+    <div id="noiBat" class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
+  </div>
+</section>
+
+<!-- KHO ỨNG DỤNG -->
+<main id="kho" class="pt-10 pb-16 lg:pb-20 scroll-mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-6">
+      <h2 class="text-3xl lg:text-4xl font-black mb-2">Kho ứng dụng</h2>
+      <p class="text-lg text-slate-600">Bấm vào thẻ để mở. Thẻ "Đang cập nhật" sẽ sớm ra mắt.</p>
+    </div>
+    <div id="tabKhuVuc" class="flex justify-center gap-2 mb-5 flex-wrap"></div>
+    <div class="max-w-xl mx-auto mb-4">
+      <label class="sr-only" for="timKiem">Tìm ứng dụng</label>
+      <input id="timKiem" type="search" placeholder="🔍 Tìm: 3D, quiz, thiệp, cà phê…" class="w-full px-5 py-3 rounded-full border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+    <div id="locNhom" class="flex flex-wrap gap-2 justify-center mb-10"></div>
+    <div id="luoi" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="trong" class="hidden text-center text-slate-500 py-10">Chưa có ứng dụng phù hợp. Thử từ khoá khác nhé.</p>
+  </div>
+</main>
+
+<!-- BẢNG GIÁ -->
+<section id="bang-gia" class="py-16 lg:py-24 bg-blue-50/70 scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl lg:text-4xl font-black mb-2">Chọn gói phù hợp</h2>
+      <p class="text-lg text-slate-600">Bắt đầu miễn phí, cần thêm thì nâng cấp.</p>
+    </div>
+    <div id="bangGia" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
+  </div>
+</section>
+
+<!-- VỀ TÁC GIẢ -->
+<section id="gioi-thieu" class="py-16 lg:py-24 scroll-mt-16 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center reveal">
+    <div class="order-2 lg:order-1">
+      <h2 class="text-3xl lg:text-4xl font-black mb-6">Về <span id="tgTen"></span></h2>
+      <div id="tgDoan" class="space-y-4 text-slate-700 leading-relaxed text-lg"></div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <button data-mo="hopZalo" class="px-6 py-3 bg-sky-500 text-white rounded-xl font-semibold hover:bg-sky-600">💬 Vào nhóm Zalo</button>
+        <a id="tgFbNhom" target="_blank" rel="noopener" class="text-center px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">👥 Nhóm Facebook</a>
+      </div>
+    </div>
+    <div class="relative order-1 lg:order-2">
+      <div id="tgAnh" class="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-100 to-blue-300 aspect-[4/5] max-w-md mx-auto flex items-center justify-center text-blue-800 font-semibold"></div>
+      <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-yellow-300/40 rounded-full blur-3xl"></div>
+      <div class="absolute -top-6 -left-6 w-32 h-32 bg-blue-500/30 rounded-full blur-3xl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐĂNG KÝ -->
+<section id="dang-ky" class="py-16 lg:py-24 scroll-mt-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-blue-700 to-blue-950 rounded-3xl p-6 sm:p-8 lg:p-12 text-white relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-64 h-64 bg-yellow-300/20 rounded-full blur-3xl"></div>
+      <div class="relative">
+        <h2 class="text-3xl lg:text-4xl font-black mb-3 text-center">Bạn muốn một ứng dụng như thế này?</h2>
+        <p class="text-lg text-blue-100 mb-8 text-center">Để lại thông tin, Thầy Phong sẽ liên hệ qua Zalo.</p>
+        <form id="formDK" class="grid sm:grid-cols-2 gap-4 text-slate-900" novalidate>
+          <input name="ten" required placeholder="Họ tên *" class="px-4 py-3 rounded-xl">
+          <input name="truong" placeholder="Trường / đơn vị / tỉnh" class="px-4 py-3 rounded-xl">
+          <input name="zalo" required inputmode="tel" placeholder="Số Zalo *" class="px-4 py-3 rounded-xl">
+          <select name="goi" id="chonGoi" class="px-4 py-3 rounded-xl"></select>
+          <textarea name="nhuCau" rows="3" placeholder="Bạn cần ứng dụng gì?" class="sm:col-span-2 px-4 py-3 rounded-xl"></textarea>
+          <p id="loiForm" class="sm:col-span-2 text-yellow-200 text-sm hidden"></p>
+          <button class="sm:col-span-2 px-8 py-4 bg-yellow-400 text-blue-950 rounded-xl font-extrabold hover:bg-yellow-300 hover:scale-[1.02] transition-all shadow-lg">Gửi đăng ký qua Zalo</button>
+        </form>
+        <p class="mt-4 text-xs text-blue-200 text-center">Trang không lưu thông tin của bạn. Bấm gửi sẽ sao chép lời nhắn và mở Zalo để bạn tự gửi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+    <div><div id="ftTen" class="font-bold text-lg mb-2"></div><p id="ftMoTa" class="text-slate-400 text-sm"></p></div>
+    <div><div class="font-semibold mb-2">Khu vực</div><ul id="ftKhuVuc" class="space-y-1 text-slate-400 text-sm"></ul></div>
+    <div><div class="font-semibold mb-2">Cộng đồng</div><ul id="ftLienHe" class="space-y-1 text-slate-400 text-sm"></ul></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-slate-500 text-xs">© <span id="nam"></span> Thầy Phong. Ứng dụng AI phục vụ giáo dục và cộng đồng.</div>
+</footer>
+
+<!-- HỘP ZALO -->
+<div id="hopZalo" class="hop hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+    <div class="text-xs font-bold text-sky-600 mb-1">CỘNG ĐỒNG</div>
+    <h3 id="zTen" class="text-xl font-extrabold mb-2"></h3>
+    <p id="zMoTa" class="text-slate-600 text-sm mb-4"></p>
+    <div id="zQR" class="mx-auto w-[180px] h-[180px] mb-2"></div>
+    <p class="text-xs text-slate-500 mb-4">Quét mã QR bằng Zalo để tham gia</p>
+    <a id="zLink" target="_blank" rel="noopener" class="block w-full px-6 py-3 bg-sky-500 text-white rounded-xl font-bold hover:bg-sky-600 mb-2">Tham gia nhóm Zalo</a>
+    <button data-dong class="w-full px-6 py-3 bg-slate-100 rounded-xl font-semibold hover:bg-slate-200">Đóng</button>
+  </div>
+</div>
+
+<!-- HỘP HƯỚNG DẪN -->
+<div id="hopHuongDan" class="hop hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-auto">
+    <h3 class="text-xl font-extrabold mb-4 text-center">Hướng dẫn sử dụng</h3>
+    <ol class="space-y-3">
+      <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">1</span><div><b>Chọn khu vực</b><br><span class="text-slate-600 text-sm">Giáo dục hoặc Lĩnh vực khác, rồi chọn nhóm.</span></div></li>
+      <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</span><div><b>Bấm vào thẻ</b><br><span class="text-slate-600 text-sm">Ứng dụng mở ở thẻ mới, dùng trên máy tính hoặc điện thoại.</span></div></li>
+      <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">3</span><div><b>Cần hỗ trợ?</b><br><span class="text-slate-600 text-sm">Vào nhóm Zalo hỏi, hoặc để lại thông tin ở mục Liên hệ.</span></div></li>
+    </ol>
+    <button data-dong class="mt-6 w-full px-6 py-3 bg-slate-100 rounded-xl font-semibold hover:bg-slate-200">Đóng</button>
+  </div>
+</div>
+
+<a href="#dang-ky" class="sm:hidden fixed bottom-4 right-4 z-40 px-5 py-3 rounded-full bg-yellow-400 text-blue-950 font-extrabold shadow-xl">Đăng ký</a>
+
+<script src="du-lieu.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const boDau = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+  const coLink = u => u && !u.includes('[CHỜ ANH]');
+  const dangCN = a => !a.link;
+  const KV = Object.fromEntries(KHU_VUC.map(k=>[k.id,k]));
+  const chay = APPS.filter(a=>!dangCN(a));
+  const MAU = ['from-blue-600 to-blue-900','from-sky-500 to-blue-800','from-indigo-600 to-blue-900','from-cyan-600 to-blue-900'];
+  const mauNhan = n => n==='MIỄN PHÍ'?'bg-green-500 text-white': n==='HOT'?'bg-red-500 text-white': n==='MỚI'?'bg-yellow-400 text-blue-950':'bg-white/90 text-blue-900';
+
+  // ---- HERO
+  $('tenTrang').textContent = SITE.ten; $('phuDe').textContent = SITE.phuDe;
+  $('nhanHero').textContent = SITE.nhanHero; $('loiHua').textContent = SITE.loiHua;
+  $('tieuDe').innerHTML = SITE.tieuDe.map((d,i)=> i===1 ? `<span class="text-yellow-300">${esc(d)}</span>` : esc(d)).join('<br>');
+  $('soLieu').innerHTML = SITE.soLieu.map(s => {
+    const so = s.so==='auto' ? chay.length : s.so==='autoGD' ? chay.filter(a=>a.khuVuc==='giao-duc').length : s.so;
+    const cho = String(so).includes('[');
+    return `<div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15"><div class="${cho?'text-sm text-yellow-300':'text-2xl sm:text-3xl'} font-black">${esc(so)}</div><div class="text-blue-100 text-xs sm:text-sm">${esc(s.chu)}</div></div>`;
+  }).join('');
+  const viTri = [ // ảnh trôi: vị trí, góc nghiêng, độ trễ
+    'left-0 top-6 w-[62%] [--r:-5deg]', 'right-0 top-0 w-[55%] [--r:4deg] [animation-delay:-2s]', 'left-[14%] bottom-0 w-[60%] [--r:2deg] [animation-delay:-4s]'];
+  $('anhHero').innerHTML = SITE.anhHero.map((src,i)=>`<div class="troi absolute ${viTri[i]} rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ring-4 ring-white/20 bg-blue-900"><img src="${esc(src)}" alt="" class="w-full aspect-[16/10] object-cover"></div>`).join('')
+    + `<div class="troi absolute right-[4%] bottom-[8%] [animation-delay:-3s] flex items-center gap-3 bg-white text-slate-900 rounded-2xl pl-2 pr-4 py-2 shadow-2xl"><img src="${esc(SITE.tacGia.anh)}" alt="" class="w-12 h-12 rounded-full object-cover object-top"><div><div class="font-extrabold text-sm">${esc(SITE.tacGia.ten)}</div><div class="text-xs text-slate-500">Dựng bằng AI · Thử trên lớp thật</div></div></div>`;
+
+  // ---- BĂNG ẢNH CHẠY (nhân đôi để chạy vòng)
+  const bang = chay.filter(a=>a.anh).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener" tabindex="-1" class="block w-56 sm:w-64 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/10 hover:ring-yellow-300"><img src="${esc(a.anh)}" alt="${esc(a.ten)}" loading="lazy" class="w-full aspect-[16/10] object-cover"></a>`).join('');
+  $('bangChay').innerHTML = bang + bang;
+
+  // ---- 2 THẺ KHU VỰC (ảnh ghép)
+  $('theKhuVuc').innerHTML = KHU_VUC.map(k => {
+    const ds = APPS.filter(a=>a.khuVuc===k.id), anh = ds.filter(a=>a.anh).slice(0,3);
+    return `<button data-chon-kv="${k.id}" class="reveal group relative text-left rounded-3xl overflow-hidden h-72 sm:h-80 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 bg-blue-900">
+      <div class="absolute inset-0 grid grid-cols-3 gap-1 opacity-80 group-hover:scale-105 transition-transform duration-500">${anh.map(a=>`<img src="${esc(a.anh)}" alt="" loading="lazy" class="w-full h-full object-cover">`).join('')}</div>
+      <div class="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/70 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
+        <div class="text-4xl mb-2">${k.bieuTuong}</div>
+        <div class="text-3xl sm:text-4xl font-black">${esc(k.ten)}</div>
+        <div class="text-blue-100 mt-1">${esc(k.moTa)}</div>
+        <div class="mt-4 inline-flex items-center gap-2 bg-yellow-400 text-blue-950 font-extrabold px-4 py-2 rounded-xl group-hover:bg-yellow-300">${ds.filter(a=>!dangCN(a)).length} ứng dụng · Xem ngay →</div>
+      </div></button>`;
+  }).join('');
+
+  // ---- THẺ ỨNG DỤNG (kiểu ảnh thương hiệu: ảnh + tiêu đề nằm trên ảnh)
+  function the(a, i, lon){
+    const kv = KV[a.khuVuc] || {bieuTuong:'✦', ten:''};
+    const cn = dangCN(a);
+    const hinh = a.anh
+      ? `<img src="${esc(a.anh)}" alt="${esc(a.ten)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top ${cn?'grayscale opacity-60':''} group-hover:scale-110 transition-transform duration-500">`
+      : `<div class="absolute inset-0 bg-gradient-to-br ${MAU[i%MAU.length]} soc"></div><div class="absolute inset-0 flex items-center justify-center text-6xl opacity-30">${kv.bieuTuong}</div>`;
+    const nhan = cn ? `<span class="bg-slate-900/80 text-yellow-300 text-xs font-extrabold px-3 py-1 rounded-full">⏳ ĐANG CẬP NHẬT</span>`
+                    : (a.nhan ? `<span class="${mauNhan(a.nhan)} text-xs font-extrabold px-3 py-1 rounded-full shadow">${esc(a.nhan)}</span>` : '');
+    const vo = cn ? 'div' : 'a';
+    const thuocTinh = cn ? 'aria-disabled="true"' : `href="${esc(a.link)}" target="_blank" rel="noopener"`;
+    return `<${vo} ${thuocTinh} class="group reveal ${lon?'snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[31%]':''} bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden ${cn?'cursor-default':'hover:shadow-2xl hover:-translate-y-1'} transition-all duration-300 flex flex-col">
+      <div class="relative aspect-[16/10] overflow-hidden">${hinh}
+        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/30 to-transparent"></div>
+        <div class="absolute top-3 left-3 right-3 flex justify-between items-start gap-2">
+          <span class="bg-white/90 text-blue-900 text-xs font-bold px-2.5 py-1 rounded-full">${kv.bieuTuong} ${esc(a.nhom)}</span>${nhan}</div>
+        <h3 class="absolute bottom-3 left-4 right-4 text-white text-xl sm:text-2xl font-black leading-tight drop-shadow">${esc(a.ten)}</h3>
+      </div>
+      <div class="p-5 flex-1 flex flex-col">
+        <p class="text-slate-600 text-sm leading-relaxed line-clamp-2">${esc(a.moTa)}</p>
+        <span class="mt-auto pt-4 text-sm font-bold ${cn?'text-slate-400':'text-blue-600 group-hover:text-blue-800'}">${cn?'Sắp ra mắt':'Mở ứng dụng ↗'}</span>
+      </div></${vo}>`;
+  }
+  $('noiBat').innerHTML = APPS.filter(a=>a.noiBat && !dangCN(a)).map((a,i)=>the(a,i,true)).join('');
+
+  // ---- LỌC: khu vực → nhóm → tìm
+  let kvChon = 'tat-ca', nhomChon = 'Tất cả';
+  function veKho(){
+    const tabs = [{id:'tat-ca', ten:'Tất cả', bieuTuong:'✨'}, ...KHU_VUC];
+    $('tabKhuVuc').innerHTML = tabs.map(t => {
+      const dem = t.id==='tat-ca' ? APPS.length : APPS.filter(a=>a.khuVuc===t.id).length;
+      return `<button data-kv="${t.id}" class="px-5 sm:px-6 py-3 rounded-2xl font-extrabold transition-all ${t.id===kvChon?'bg-blue-900 text-white shadow-lg':'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${t.bieuTuong} ${esc(t.ten)} <span class="opacity-60 text-xs">${dem}</span></button>`;
+    }).join('');
+    const dsNhom = ['Tất cả', ...(kvChon==='tat-ca' ? KHU_VUC.flatMap(k=>k.nhom) : KV[kvChon].nhom)];
+    if(!dsNhom.includes(nhomChon)) nhomChon = 'Tất cả';
+    $('locNhom').innerHTML = dsNhom.map(n => {
+      const dem = APPS.filter(a=>(kvChon==='tat-ca'||a.khuVuc===kvChon) && (n==='Tất cả'||a.nhom===n)).length;
+      return `<button data-nhom="${esc(n)}" class="px-4 py-2 rounded-full text-sm font-semibold transition-all ${n===nhomChon?'bg-blue-600 text-white shadow':'bg-white border border-slate-300 text-slate-700 hover:border-blue-400'}">${esc(n)} <span class="opacity-60 text-xs">${dem}</span></button>`;
+    }).join('');
+    const q = boDau($('timKiem').value.trim());
+    const ds = APPS.filter(a => (kvChon==='tat-ca'||a.khuVuc===kvChon) && (nhomChon==='Tất cả'||a.nhom===nhomChon)
+                && (!q || boDau(a.ten+' '+a.moTa+' '+a.nhom).includes(q)))
+                .sort((x,y)=>dangCN(x)-dangCN(y)); // đang cập nhật xếp cuối
+    $('luoi').innerHTML = ds.map((a,i)=>the(a,i,false)).join('');
+    $('trong').classList.toggle('hidden', ds.length>0);
+    quanSat();
+  }
+  $('tabKhuVuc').addEventListener('click', e => { const b=e.target.closest('[data-kv]'); if(b){ kvChon=b.dataset.kv; nhomChon='Tất cả'; veKho(); }});
+  $('locNhom').addEventListener('click', e => { const b=e.target.closest('[data-nhom]'); if(b){ nhomChon=b.dataset.nhom; veKho(); }});
+  $('timKiem').addEventListener('input', veKho);
+  $('theKhuVuc').addEventListener('click', e => { const b=e.target.closest('[data-chon-kv]'); if(b){ kvChon=b.dataset.chonKv; nhomChon='Tất cả'; veKho(); $('kho').scrollIntoView(); }});
+
+  // ---- BẢNG GIÁ
+  $('bangGia').innerHTML = GOI.map(g => `<div class="reveal relative rounded-2xl p-6 flex flex-col ${g.noiBat?'bg-blue-800 text-white shadow-2xl md:scale-105 border-2 border-yellow-300':'bg-white border border-slate-200 shadow-sm'}">
+      ${g.noiBat?'<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-300 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full">PHỔ BIẾN</div>':''}
+      <div class="font-bold text-lg">${esc(g.ten)}</div>
+      <div class="text-3xl font-black my-2">${esc(g.gia || 'Liên hệ')}</div>
+      <p class="${g.noiBat?'text-blue-100':'text-slate-600'} text-sm mb-4">${esc(g.moTa)}</p>
+      <ul class="space-y-2 mb-6 text-sm">${g.quyenLoi.map(q=>`<li class="flex gap-2"><span class="${g.noiBat?'text-yellow-300':'text-green-600'}">✓</span>${esc(q)}</li>`).join('')}</ul>
+      <a href="${esc(g.link)}" data-goi="${esc(g.ten)}" class="mt-auto text-center px-6 py-3 rounded-xl font-bold transition-all hover:scale-[1.02] ${g.noiBat?'bg-yellow-300 text-blue-950 hover:bg-yellow-200':'bg-blue-600 text-white hover:bg-blue-700'}">${esc(g.nut)}</a>
+    </div>`).join('');
+  $('chonGoi').innerHTML = GOI.map(g=>`<option>${esc(g.ten)}</option>`).join('');
+  $('bangGia').addEventListener('click', e => { const a=e.target.closest('[data-goi]'); if(a && a.getAttribute('href')==='#dang-ky') $('chonGoi').value=a.dataset.goi; });
+
+  // ---- TÁC GIẢ + FOOTER
+  $('tgTen').textContent = SITE.tacGia.ten;
+  $('tgDoan').innerHTML = SITE.tacGia.doan.map(d=>`<p>${esc(d)}</p>`).join('');
+  $('tgAnh').innerHTML = SITE.tacGia.anh ? `<img src="${esc(SITE.tacGia.anh)}" alt="${esc(SITE.tacGia.ten)}" loading="lazy" class="w-full h-full object-cover object-top">` : 'Ảnh chân dung [CHỜ ANH]';
+  $('tgFbNhom').href = SITE.facebookNhom;
+  $('ftTen').textContent = SITE.ten; $('ftMoTa').textContent = SITE.phuDe; $('nam').textContent = new Date().getFullYear();
+  $('ftKhuVuc').innerHTML = KHU_VUC.map(k=>`<li><button data-chon-kv="${k.id}" class="hover:text-white">${k.bieuTuong} ${esc(k.ten)}</button></li>`).join('');
+  $('ftKhuVuc').addEventListener('click', e => { const b=e.target.closest('[data-chon-kv]'); if(b){ kvChon=b.dataset.chonKv; nhomChon='Tất cả'; veKho(); $('kho').scrollIntoView(); }});
+  $('ftLienHe').innerHTML = [['Nhóm Zalo', SITE.zalo.link], ['Nhóm Facebook', SITE.facebookNhom], ['Facebook', SITE.facebook], ['YouTube', SITE.youtube]]
+    .filter(x=>coLink(x[1])).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener" class="hover:text-white">${t}</a></li>`).join('');
+
+  // ---- HỘP BẬT
+  $('zTen').textContent = SITE.zalo.ten; $('zMoTa').textContent = SITE.zalo.moTa; $('zLink').href = SITE.zalo.link;
+  let daVeQR = false;
+  function moHop(id){ const h=$(id); h.classList.remove('hidden'); h.classList.add('flex'); document.body.style.overflow='hidden';
+    if(id==='hopZalo' && !daVeQR && window.QRCode){ new QRCode($('zQR'), {text: SITE.zalo.link, width:180, height:180}); daVeQR = true; } }
+  function dongHop(){ document.querySelectorAll('.hop').forEach(h=>{h.classList.add('hidden');h.classList.remove('flex');}); document.body.style.overflow=''; }
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-mo]'); if(m){ moHop(m.dataset.mo); return; }
+    if(e.target.closest('[data-dong]') || e.target.classList.contains('hop')) dongHop();
+  });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') dongHop(); });
+  $('nutMenu').addEventListener('click', ()=>$('menuDT').classList.toggle('hidden'));
+  $('menuDT').addEventListener('click', e=>{ if(e.target.tagName==='A') $('menuDT').classList.add('hidden'); });
+
+  // ---- FORM: kiểm tra, sao chép lời nhắn, mở Zalo (không gửi dữ liệu đi đâu)
+  $('formDK').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), loi = $('loiForm');
+    const ten = (f.get('ten')||'').trim(), zalo = (f.get('zalo')||'').replace(/\s/g,'');
+    if(!ten || !/^0\d{9}$/.test(zalo)){ loi.textContent = 'Vui lòng nhập họ tên và số Zalo 10 số (bắt đầu bằng 0).'; loi.classList.remove('hidden'); return; }
+    loi.classList.add('hidden');
+    const nhan = `Chào Thầy Phong, tôi là ${ten}${f.get('truong')?' ('+f.get('truong')+')':''}.\nTôi quan tâm: ${f.get('goi')}.\n${f.get('nhuCau')?'Nhu cầu: '+f.get('nhuCau')+'\n':''}Zalo của tôi: ${zalo}`;
+    try { await navigator.clipboard.writeText(nhan); } catch(_) {}
+    alert('Đã sao chép lời nhắn. Zalo sẽ mở ra, bạn dán (giữ ngón tay → Dán) rồi bấm gửi nhé.\n\n' + nhan);
+    window.open(coLink(SITE.soZalo) ? 'https://zalo.me/' + SITE.soZalo : SITE.zalo.link, '_blank', 'noopener');
+  });
+
+  // ---- HIỆN DẦN
+  let io;
+  function quanSat(){
+    const els = document.querySelectorAll('.reveal:not(.hien)');
+    if(!('IntersectionObserver' in window)){ els.forEach(el=>el.classList.add('hien')); return; }
+    io = io || new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('hien'); io.unobserve(x.target); } }), {threshold:.08});
+    els.forEach(el=>io.observe(el));
+  }
+  veKho();
+})();
+</script>
+</body>
+</html>
