@@ -144,15 +144,15 @@
 <section id="gioi-thieu" class="py-16 lg:py-24 scroll-mt-16 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center reveal">
     <div class="order-2 lg:order-1">
-      <h2 class="text-3xl lg:text-4xl font-black mb-6">Về <span id="tgTen"></span></h2>
+      <h2 id="tgTieuDe" class="text-3xl lg:text-5xl font-black mb-6"></h2>
       <div id="tgDoan" class="space-y-4 text-slate-700 leading-relaxed text-lg"></div>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <button data-mo="hopZalo" class="px-6 py-3 bg-sky-500 text-white rounded-xl font-semibold hover:bg-sky-600">💬 Vào nhóm Zalo</button>
-        <a id="tgFbNhom" target="_blank" rel="noopener" class="text-center px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">👥 Nhóm Facebook</a>
-      </div>
+      <div id="tgNut" class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3"></div>
     </div>
     <div class="relative order-1 lg:order-2">
-      <div id="tgAnh" class="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-100 to-blue-300 aspect-[4/5] max-w-md mx-auto flex items-center justify-center text-blue-800 font-semibold"></div>
+      <div class="relative rounded-3xl bg-gradient-to-br from-white via-blue-50 to-sky-100 shadow-2xl ring-1 ring-slate-200 py-12 px-6 flex items-center justify-center">
+        <div id="tgAnh" class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden ring-8 ring-white shadow-xl bg-gradient-to-br from-blue-100 to-blue-300 flex items-center justify-center text-blue-800 font-semibold"></div>
+        <div id="tgTenAnh" class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-blue-900 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap"></div>
+      </div>
       <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-yellow-300/40 rounded-full blur-3xl"></div>
       <div class="absolute -top-6 -left-6 w-32 h-32 bg-blue-500/30 rounded-full blur-3xl"></div>
     </div>
@@ -338,10 +338,18 @@ document.addEventListener('error', e => {
   $('bangGia').addEventListener('click', e => { const a=e.target.closest('[data-goi]'); if(a && a.getAttribute('href')==='#dang-ky') $('chonGoi').value=a.dataset.goi; });
 
   // ---- TÁC GIẢ + FOOTER
-  $('tgTen').textContent = SITE.tacGia.ten;
-  $('tgDoan').innerHTML = SITE.tacGia.doan.map(d=>`<p>${esc(d)}</p>`).join('');
-  $('tgAnh').innerHTML = SITE.tacGia.anh ? `<img src="${esc(SITE.tacGia.anh)}" alt="${esc(SITE.tacGia.ten)}" loading="lazy" class="w-full h-full object-cover object-top">` : 'Ảnh chân dung [CHỜ ANH]';
-  $('tgFbNhom').href = SITE.facebookNhom;
+  const tg = SITE.tacGia, dam = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong class="text-slate-900">$1</strong>');
+  $('tgTieuDe').textContent = tg.tieuDeMuc || ('Về ' + tg.ten);
+  $('tgDoan').innerHTML = tg.doan.map((d,i)=>`<p class="${i===0?'text-xl':''}">${dam(d)}</p>`).join('');
+  const anhTG = tg.anhChanDung || tg.anh;
+  $('tgAnh').innerHTML = anhTG ? `<img src="${esc(anhTG)}" alt="${esc(tg.hoTen||tg.ten)}" loading="lazy" class="w-full h-full object-cover object-top">` : 'Ảnh chân dung [CHỜ ANH]';
+  $('tgTenAnh').textContent = tg.hoTen || tg.ten;
+  const nutTG = [
+    [SITE.facebook, 'Facebook ↗', 'bg-blue-600 hover:bg-blue-700'],
+    [SITE.youtube, 'YouTube ↗', 'bg-red-600 hover:bg-red-700'],
+    [coLink(SITE.soZalo) ? 'https://zalo.me/' + SITE.soZalo : '', 'Zalo: ' + SITE.soZalo, 'bg-green-600 hover:bg-green-700']
+  ].filter(x=>coLink(x[0]));
+  $('tgNut').innerHTML = nutTG.map(([u,t,c])=>`<a href="${esc(u)}" target="_blank" rel="noopener" class="text-center px-6 py-3 ${c} text-white rounded-xl font-bold shadow-md hover:-translate-y-0.5 transition-all">${esc(t)}</a>`).join('');
   $('ftTen').textContent = SITE.ten; $('ftMoTa').textContent = SITE.phuDe; $('nam').textContent = new Date().getFullYear();
   $('ftKhuVuc').innerHTML = KHU_VUC.map(k=>`<li><button data-chon-kv="${k.id}" class="hover:text-white">${k.bieuTuong} ${esc(k.ten)}</button></li>`).join('');
   $('ftKhuVuc').addEventListener('click', e => { const b=e.target.closest('[data-chon-kv]'); if(b){ kvChon=b.dataset.chonKv; nhomChon='Tất cả'; veKho(); $('kho').scrollIntoView(); }});

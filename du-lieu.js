@@ -23,17 +23,21 @@ const SITE = {
   zalo: { ten: "Nhóm Zalo Studio AI", link: "https://zalo.me/g/bpdaphoeyvvg4xaaafax",
           moTa: "Cập nhật app mới, hỏi đáp cách dùng và chia sẻ kinh nghiệm dùng AI." },
   facebookNhom: "https://www.facebook.com/groups/1703456918225381",
-  facebook: "",          // [CHỜ ANH]
-  youtube: "",           // [CHỜ ANH]
+  facebook: "https://www.facebook.com/truongng.nhatphong",
+  youtube: "https://www.youtube.com/channel/UClFNpnhKqdDVaJ-xwKxAbTA",
   soZalo: "0793576831",  // Zalo nhận đăng ký (anh dặn 28/11)
   tacGia: {
-    ten: "Nhật Phong AI",
+    ten: "Nhật Phong AI",                 // tên thương hiệu (thanh đầu trang, thẻ nổi)
+    tieuDeMuc: "Về tác giả",
+    hoTen: "Trương Nguyễn Nhật Phong",    // tên thật – chỉ hiện ở mục Về tác giả (anh dặn 28/11)
+    // Mỗi đoạn: chữ trong **…** sẽ in đậm
     doan: [
-      "Giáo viên Tin học – Công nghệ, dựng ứng dụng AI cho lớp học và công việc mỗi ngày.",
-      "Mỗi ứng dụng ở đây đều được dựng bằng AI và thử trên lớp học, công việc thật – để quý thầy cô và bạn bè dùng được ngay.",
-      "Mong muốn: giúp mọi người tiết kiệm thời gian, làm ra sản phẩm đẹp, dành nhiều thời gian hơn cho điều quan trọng."
+      "Tôi là **Trương Nguyễn Nhật Phong**, giáo viên Tin học – Công nghệ tại Trường Tiểu học Gò Công Tây, với niềm đam mê ứng dụng AI vào dạy học và công việc.",
+      "Với mong muốn **\"Cùng quý thầy cô đưa AI vào từng tiết dạy\"**, tôi tự dựng các ứng dụng: ôn tập 3D, trắc nghiệm trên lớp, studio ảnh, thiệp mời, mẫu web bán hàng…",
+      "Mỗi ứng dụng đều được thử trên lớp học và công việc thật, thiết kế để người không rành công nghệ cũng mở là dùng được."
     ],
-    anh: "anh/thay-phong.jpg"
+    anh: "anh/thay-phong.jpg",                 // ảnh nhỏ: thanh đầu trang, thẻ nổi
+    anhChanDung: "anh/nhat-phong-tron.jpg"  // ảnh tròn lớn ở mục Về tác giả (cắt nửa người từ nhat-phong-chan-dung.jpg)
   }
 };
 
