@@ -1,5 +1,5 @@
 /* =====================================================================
-   DỮ LIỆU "CỔNG AI – THẦY PHONG"  ·  Thầy chỉ sửa file NÀY mỗi ngày.
+   DỮ LIỆU "NHẬT PHONG AI"  ·  Thầy chỉ sửa file NÀY mỗi ngày.
    - Thêm trang mới: chép 1 dòng trong APPS, đổi chữ. Ảnh thẻ: chạy
        python cong-cu/chup-anh-the.py <ten-vercel>   → anh/the/<ten-vercel>.jpg
    - Trang chưa làm xong: để link "" → thẻ tự hiện "ĐANG CẬP NHẬT".
@@ -7,8 +7,8 @@
    ===================================================================== */
 
 const SITE = {
-  ten: "CỔNG AI THẦY PHONG",
-  phuDe: "Ứng dụng AI cho giáo dục và kinh doanh – Thầy Phong, TH Gò Công Tây",
+  ten: "NHẬT PHONG AI",
+  phuDe: "Cổng ứng dụng AI cho giáo dục và kinh doanh",
   nhanHero: "Hơn 15 ứng dụng AI đang chạy thật",
   tieuDe: ["Ứng dụng AI", "cho lớp học", "và công việc của bạn"],
   loiHua: "Ôn tập 3D, quiz lớp học, studio ảnh, thiệp mời, mẫu web bán hàng… Mở là dùng – thầy cô và bạn bè không cần biết lập trình.",
@@ -27,9 +27,9 @@ const SITE = {
   youtube: "",           // [CHỜ ANH]
   soZalo: "",            // [CHỜ ANH] số Zalo nhận đơn, ví dụ "09xxxxxxxx"
   tacGia: {
-    ten: "Thầy Phong",
+    ten: "Nhật Phong AI",
     doan: [
-      "Giáo viên Tin học – Công nghệ, Tổ trưởng Tổ Tin học Trường Tiểu học Gò Công Tây.",
+      "Giáo viên Tin học – Công nghệ, dựng ứng dụng AI cho lớp học và công việc mỗi ngày.",
       "Mỗi ứng dụng ở đây đều được dựng bằng AI và thử trên lớp học, công việc thật – để quý thầy cô và bạn bè dùng được ngay.",
       "Mong muốn: giúp mọi người tiết kiệm thời gian, làm ra sản phẩm đẹp, dành nhiều thời gian hơn cho điều quan trọng."
     ],
@@ -117,6 +117,6 @@ const GOI = [
     quyenLoi: ["Ứng dụng có nhãn MIỄN PHÍ", "Vào nhóm Zalo hỏi đáp", "Cập nhật app mới"], nut: "Vào kho ứng dụng", link: "#kho", noiBat: false },
   { ten: "Bộ lệnh AI soạn KHBD", gia: "39.000đ", moTa: "Câu lệnh soạn KHBD tích hợp năng lực số.",
     quyenLoi: ["Câu lệnh cho Tin học, Công nghệ", "Hướng dẫn dán và chỉnh", "Cập nhật khi có mẫu mới"], nut: "Đăng ký", link: "#dang-ky", noiBat: true },
-  { ten: "Làm app / web riêng", gia: "", moTa: "Thầy Phong dựng app, web bán hàng theo nhu cầu.",
+  { ten: "Làm app / web riêng", gia: "", moTa: "Nhật Phong AI dựng app, web bán hàng theo nhu cầu.",
     quyenLoi: ["Mẫu web bán hàng như Cà Phê, Spa", "App riêng cho tổ, trường", "Hỗ trợ qua Zalo"], nut: "Để lại liên hệ", link: "#dang-ky", noiBat: false }
 ];

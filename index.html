@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cổng AI Thầy Phong – Ứng dụng AI cho giáo dục và kinh doanh</title>
-<meta name="description" content="Kho ứng dụng AI của Thầy Phong: ôn tập 3D, quiz lớp học, studio ảnh, thiệp mời, mẫu web bán hàng – mở là dùng.">
-<meta property="og:title" content="Cổng AI Thầy Phong">
+<title>Nhật Phong AI – Ứng dụng AI cho giáo dục và kinh doanh</title>
+<meta name="description" content="Kho ứng dụng AI của Nhật Phong AI: ôn tập 3D, quiz lớp học, studio ảnh, thiệp mời, mẫu web bán hàng – mở là dùng.">
+<meta property="og:title" content="Nhật Phong AI – Cổng ứng dụng AI">
 <meta property="og:description" content="Kho ứng dụng AI cho giáo dục và kinh doanh – mở là dùng.">
 <meta property="og:image" content="https://cong-ai-thay-phong.vercel.app/anh/the/ontap3d.jpg">
 <meta property="og:url" content="https://cong-ai-thay-phong.vercel.app/">
@@ -166,7 +166,7 @@
       <div class="absolute -top-10 -right-10 w-64 h-64 bg-yellow-300/20 rounded-full blur-3xl"></div>
       <div class="relative">
         <h2 class="text-3xl lg:text-4xl font-black mb-3 text-center">Bạn muốn một ứng dụng như thế này?</h2>
-        <p class="text-lg text-blue-100 mb-8 text-center">Để lại thông tin, Thầy Phong sẽ liên hệ qua Zalo.</p>
+        <p class="text-lg text-blue-100 mb-8 text-center">Để lại thông tin, Nhật Phong AI sẽ liên hệ qua Zalo.</p>
         <form id="formDK" class="grid sm:grid-cols-2 gap-4 text-slate-900" novalidate>
           <input name="ten" required placeholder="Họ tên *" class="px-4 py-3 rounded-xl">
           <input name="truong" placeholder="Trường / đơn vị / tỉnh" class="px-4 py-3 rounded-xl">
@@ -189,7 +189,7 @@
     <div><div class="font-semibold mb-2">Khu vực</div><ul id="ftKhuVuc" class="space-y-1 text-slate-400 text-sm"></ul></div>
     <div><div class="font-semibold mb-2">Cộng đồng</div><ul id="ftLienHe" class="space-y-1 text-slate-400 text-sm"></ul></div>
   </div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-slate-500 text-xs">© <span id="nam"></span> Thầy Phong. Ứng dụng AI phục vụ giáo dục và cộng đồng.</div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-slate-500 text-xs">© <span id="nam"></span> Nhật Phong AI. Ứng dụng AI phục vụ giáo dục và cộng đồng.</div>
 </footer>
 
 <!-- HỘP ZALO -->
@@ -361,7 +361,7 @@
     const ten = (f.get('ten')||'').trim(), zalo = (f.get('zalo')||'').replace(/\s/g,'');
     if(!ten || !/^0\d{9}$/.test(zalo)){ loi.textContent = 'Vui lòng nhập họ tên và số Zalo 10 số (bắt đầu bằng 0).'; loi.classList.remove('hidden'); return; }
     loi.classList.add('hidden');
-    const nhan = `Chào Thầy Phong, tôi là ${ten}${f.get('truong')?' ('+f.get('truong')+')':''}.\nTôi quan tâm: ${f.get('goi')}.\n${f.get('nhuCau')?'Nhu cầu: '+f.get('nhuCau')+'\n':''}Zalo của tôi: ${zalo}`;
+    const nhan = `Chào Nhật Phong AI, tôi là ${ten}${f.get('truong')?' ('+f.get('truong')+')':''}.\nTôi quan tâm: ${f.get('goi')}.\n${f.get('nhuCau')?'Nhu cầu: '+f.get('nhuCau')+'\n':''}Zalo của tôi: ${zalo}`;
     try { await navigator.clipboard.writeText(nhan); } catch(_) {}
     alert('Đã sao chép lời nhắn. Zalo sẽ mở ra, bạn dán (giữ ngón tay → Dán) rồi bấm gửi nhé.\n\n' + nhan);
     window.open(coLink(SITE.soZalo) ? 'https://zalo.me/' + SITE.soZalo : SITE.zalo.link, '_blank', 'noopener');
