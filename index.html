@@ -131,12 +131,12 @@
 
 <!-- BẢNG GIÁ -->
 <section id="bang-gia" class="py-16 lg:py-24 bg-blue-50/70 scroll-mt-16">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10 reveal">
       <h2 class="text-3xl lg:text-4xl font-black mb-2">Chọn gói phù hợp</h2>
       <p class="text-lg text-slate-600">Bắt đầu miễn phí, cần thêm thì nâng cấp.</p>
     </div>
-    <div id="bangGia" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
+    <div id="bangGia" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
   </div>
 </section>
 
@@ -247,7 +247,7 @@ document.addEventListener('error', e => {
   const KV = Object.fromEntries(KHU_VUC.map(k=>[k.id,k]));
   const chay = APPS.filter(a=>!dangCN(a));
   const MAU = ['from-blue-600 to-blue-900','from-sky-500 to-blue-800','from-indigo-600 to-blue-900','from-cyan-600 to-blue-900'];
-  const mauNhan = n => n==='MIỄN PHÍ'?'bg-green-500 text-white': n==='HOT'?'bg-red-500 text-white': n==='MỚI'?'bg-yellow-400 text-blue-950':'bg-white/90 text-blue-900';
+  const mauNhan = n => n==='MIỄN PHÍ'?'bg-green-500 text-white': n==='HOT'?'bg-red-500 text-white': (n==='MỚI'||/K$|đ$/.test(n))?'bg-yellow-400 text-blue-950':'bg-white/90 text-blue-900';
 
   // ---- HERO
   $('tenTrang').textContent = SITE.ten; $('phuDe').textContent = SITE.phuDe;
@@ -334,8 +334,8 @@ document.addEventListener('error', e => {
   $('theKhuVuc').addEventListener('click', e => { const b=e.target.closest('[data-chon-kv]'); if(b){ kvChon=b.dataset.chonKv; nhomChon='Tất cả'; veKho(); $('kho').scrollIntoView(); }});
 
   // ---- BẢNG GIÁ
-  $('bangGia').innerHTML = GOI.map(g => `<div class="reveal relative rounded-2xl p-6 flex flex-col ${g.noiBat?'bg-blue-800 text-white shadow-2xl md:scale-105 border-2 border-yellow-300':'bg-white border border-slate-200 shadow-sm'}">
-      ${g.noiBat?'<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-300 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full">PHỔ BIẾN</div>':''}
+  $('bangGia').innerHTML = GOI.map(g => `<div class="reveal relative rounded-2xl p-6 flex flex-col ${g.noiBat?'bg-blue-800 text-white shadow-2xl lg:scale-105 border-2 border-yellow-300':'bg-white border border-slate-200 shadow-sm'}">
+      ${g.noiBat?`<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-300 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full whitespace-nowrap">${esc(g.nhanNoiBat||'PHỔ BIẾN')}</div>`:''}
       <div class="font-bold text-lg">${esc(g.ten)}</div>
       <div class="text-3xl font-black my-2">${esc(g.gia || 'Liên hệ')}</div>
       <p class="${g.noiBat?'text-blue-100':'text-slate-600'} text-sm mb-4">${esc(g.moTa)}</p>

@@ -66,8 +66,8 @@ const APPS = [
   { ten: "Trắc nghiệm trực tiếp – Lớp học vui", khuVuc: "giao-duc", nhom: "Lớp học", nhan: "MIỄN PHÍ", noiBat: true,
     moTa: "Giáo viên tạo câu hỏi, học sinh trả lời ngay trên lớp, có tỷ luyện và khám phá 3D.",
     anh: "anh/the/quiz-lop-hoc.jpg", link: "https://quiz-lop-hoc.vercel.app" },
-  { ten: "Thầy Phong Học AI", khuVuc: "giao-duc", nhom: "Học AI cho giáo viên", nhan: "",
-    moTa: "Không gian học AI cho quý thầy cô: bài học có video, ghi chú và bản đồ kiến thức.",
+  { ten: "Thầy Phong Học AI", khuVuc: "giao-duc", nhom: "Học AI cho giáo viên", nhan: "2.590K", noiBat: true,
+    moTa: "Các khóa học AI 2.590.000đ, học trọn đời, cập nhật thường xuyên: video, ghi chú và bản đồ kiến thức.",
     anh: "anh/the/thay-phong-hoc-ai.jpg", link: "https://thay-phong-hoc-ai.vercel.app" },
   { ten: "Workshop Đội Trợ Lý AI SubAgent", khuVuc: "giao-duc", nhom: "Học AI cho giáo viên", nhan: "WORKSHOP", noiBat: true,
     moTa: "Một buổi tối, mang về bộ khung xây đội trợ lý AI SubAgent đúng DNA của bạn.",
@@ -119,8 +119,10 @@ const APPS = [
 const GOI = [
   { ten: "Dùng thử", gia: "0đ", moTa: "Dùng ngay các ứng dụng miễn phí.",
     quyenLoi: ["Ứng dụng có nhãn MIỄN PHÍ", "Vào nhóm Zalo hỏi đáp", "Cập nhật app mới"], nut: "Vào kho ứng dụng", link: "#kho", noiBat: false },
+  { ten: "Trọn bộ khóa học AI", gia: "2.590.000đ", moTa: "Học trọn đời – đúc kết từ chính quá trình Nhật Phong tự học và làm AI thật.",
+    quyenLoi: ["Học trọn đời, một lần đăng ký", "Cập nhật bài mới thường xuyên", "Video, ghi chú, bài thực hành từng bước", "Hỏi đáp trong nhóm Zalo"], nut: "Đăng ký học", link: "#dang-ky", noiBat: true, nhanNoiBat: "KHÓA HỌC" },
   { ten: "Bộ lệnh AI soạn KHBD", gia: "39.000đ", moTa: "Câu lệnh soạn KHBD tích hợp năng lực số.",
-    quyenLoi: ["Câu lệnh cho Tin học, Công nghệ", "Hướng dẫn dán và chỉnh", "Cập nhật khi có mẫu mới"], nut: "Đăng ký", link: "#dang-ky", noiBat: true },
+    quyenLoi: ["Câu lệnh cho Tin học, Công nghệ", "Hướng dẫn dán và chỉnh", "Cập nhật khi có mẫu mới"], nut: "Đăng ký", link: "#dang-ky", noiBat: false },
   { ten: "Làm app / web riêng", gia: "", moTa: "Nhật Phong AI dựng app, web bán hàng theo nhu cầu.",
     quyenLoi: ["Mẫu web bán hàng như Cà Phê, Spa", "App riêng cho tổ, trường", "Hỗ trợ qua Zalo"], nut: "Để lại liên hệ", link: "#dang-ky", noiBat: false }
 ];
