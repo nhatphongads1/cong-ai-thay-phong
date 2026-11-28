@@ -173,10 +173,18 @@
           <input name="zalo" required inputmode="tel" placeholder="Số Zalo *" class="px-4 py-3 rounded-xl">
           <select name="goi" id="chonGoi" class="px-4 py-3 rounded-xl"></select>
           <textarea name="nhuCau" rows="3" placeholder="Bạn cần ứng dụng gì?" class="sm:col-span-2 px-4 py-3 rounded-xl"></textarea>
+          <!-- ô bẫy chặn máy spam: người thật không thấy -->
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
           <p id="loiForm" class="sm:col-span-2 text-yellow-200 text-sm hidden"></p>
-          <button class="sm:col-span-2 px-8 py-4 bg-yellow-400 text-blue-950 rounded-xl font-extrabold hover:bg-yellow-300 hover:scale-[1.02] transition-all shadow-lg">Gửi đăng ký qua Zalo</button>
+          <button id="nutGui" class="sm:col-span-2 px-8 py-4 bg-yellow-400 text-blue-950 rounded-xl font-extrabold hover:bg-yellow-300 hover:scale-[1.02] transition-all shadow-lg disabled:opacity-60">Gửi đăng ký</button>
         </form>
-        <p class="mt-4 text-xs text-blue-200 text-center">Trang không lưu thông tin của bạn. Bấm gửi sẽ sao chép lời nhắn và mở Zalo để bạn tự gửi.</p>
+        <div id="daGui" class="hidden text-center bg-white/10 border border-white/20 rounded-2xl p-6">
+          <div class="text-5xl mb-2">✅</div>
+          <div class="text-2xl font-black mb-1">Đã gửi đăng ký!</div>
+          <p class="text-blue-100 mb-4">Nhật Phong AI sẽ liên hệ bạn qua Zalo sớm nhất.</p>
+          <a id="nhanZaloNgay" target="_blank" rel="noopener" class="inline-block px-6 py-3 bg-green-500 text-white rounded-xl font-bold hover:bg-green-600">Muốn nhanh hơn? Nhắn Zalo ngay</a>
+        </div>
+        <p class="mt-4 text-xs text-blue-200 text-center">Thông tin chỉ dùng để Nhật Phong AI liên hệ tư vấn cho bạn, không chia sẻ cho ai khác.</p>
       </div>
     </div>
   </div>
@@ -370,17 +378,28 @@ document.addEventListener('error', e => {
   $('nutMenu').addEventListener('click', ()=>$('menuDT').classList.toggle('hidden'));
   $('menuDT').addEventListener('click', e=>{ if(e.target.tagName==='A') $('menuDT').classList.add('hidden'); });
 
-  // ---- FORM: kiểm tra, sao chép lời nhắn, mở Zalo (không gửi dữ liệu đi đâu)
+  // ---- FORM: gửi thẳng về Telegram của Nhật Phong AI (api/dang-ky.js); lỗi thì dự phòng mở Zalo
+  const linkZalo = coLink(SITE.soZalo) ? 'https://zalo.me/' + SITE.soZalo : SITE.zalo.link;
+  $('nhanZaloNgay').href = linkZalo;
   $('formDK').addEventListener('submit', async e => {
     e.preventDefault();
-    const f = new FormData(e.target), loi = $('loiForm');
+    const f = new FormData(e.target), loi = $('loiForm'), nut = $('nutGui');
     const ten = (f.get('ten')||'').trim(), zalo = (f.get('zalo')||'').replace(/\s/g,'');
     if(!ten || !/^0\d{9}$/.test(zalo)){ loi.textContent = 'Vui lòng nhập họ tên và số Zalo 10 số (bắt đầu bằng 0).'; loi.classList.remove('hidden'); return; }
-    loi.classList.add('hidden');
-    const nhan = `Chào Nhật Phong AI, tôi là ${ten}${f.get('truong')?' ('+f.get('truong')+')':''}.\nTôi quan tâm: ${f.get('goi')}.\n${f.get('nhuCau')?'Nhu cầu: '+f.get('nhuCau')+'\n':''}Zalo của tôi: ${zalo}`;
+    loi.classList.add('hidden'); nut.disabled = true; nut.textContent = 'Đang gửi…';
+    const du = Object.fromEntries(f.entries()); du.zalo = zalo; du.ten = ten;
+    let ok = false;
+    try {
+      const r = await fetch('/api/dang-ky', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(du) });
+      ok = r.ok && (await r.json()).ok;
+    } catch(_) {}
+    if (ok) { $('formDK').classList.add('hidden'); $('daGui').classList.remove('hidden'); return; }
+    // Dự phòng: chép lời nhắn + mở Zalo để khách tự gửi
+    nut.disabled = false; nut.textContent = 'Gửi đăng ký';
+    const nhan = `Chào Nhật Phong AI, tôi là ${ten}${du.truong?' ('+du.truong+')':''}.\nTôi quan tâm: ${du.goi}.\n${du.nhuCau?'Nhu cầu: '+du.nhuCau+'\n':''}Zalo của tôi: ${zalo}`;
     try { await navigator.clipboard.writeText(nhan); } catch(_) {}
-    alert('Đã sao chép lời nhắn. Zalo sẽ mở ra, bạn dán (giữ ngón tay → Dán) rồi bấm gửi nhé.\n\n' + nhan);
-    window.open(coLink(SITE.soZalo) ? 'https://zalo.me/' + SITE.soZalo : SITE.zalo.link, '_blank', 'noopener');
+    alert('Chưa gửi tự động được. Lời nhắn đã được sao chép – Zalo sẽ mở ra, bạn dán (giữ ngón tay → Dán) rồi bấm gửi nhé.\n\n' + nhan);
+    window.open(linkZalo, '_blank', 'noopener');
   });
 
   // ---- HIỆN DẦN
